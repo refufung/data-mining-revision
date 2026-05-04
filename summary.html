@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMP 7650 Data Mining — Concept-First Revision Sheet</title>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(','\\)'],['$','$']], displayMath: [['\\[','\\]'],['$$','$$']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+@media print {
+  .no-print { display: none; }
+  body { font-size: 11pt; }
+  h1 { font-size: 18pt; }
+  h2 { font-size: 15pt; border-bottom: 1px solid #333; }
+  article.concept { page-break-inside: avoid; }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;color:#1a1a2e;background:#f0f2f5}
+.container{max-width:900px;margin:0 auto;background:#fff;padding:40px 56px;box-shadow:0 2px 24px rgba(0,0,0,.08)}
+h1{text-align:center;font-size:26px;margin-bottom:6px;color:#16213e}
+.subtitle{text-align:center;color:#555;margin-bottom:28px;font-size:13.5px}
+h2{font-size:19px;color:#0f3460;border-bottom:3px solid #e94560;padding-bottom:6px;margin:32px 0 14px}
+h3{font-size:15.5px;color:#16213e;margin:0 0 6px}
+p,li{font-size:14px}
+ul,ol{margin:6px 0 8px 22px}
+li{margin-bottom:3px}
+code{background:#f4f4f8;padding:1px 5px;border-radius:3px;font-size:13px}
+.formula{background:#f8f8fc;border-left:4px solid #e94560;padding:8px 14px;margin:8px 0;font-size:14px;overflow-x:auto;text-align:center}
+.toc{background:#f4f6fb;padding:18px 24px;border-radius:8px;margin-bottom:24px;font-size:13.5px}
+.toc strong{display:block;color:#0f3460;margin-bottom:4px}
+.toc a{color:#0f3460;text-decoration:none;margin-right:14px;display:inline-block}
+.toc a:hover{text-decoration:underline}
+.nav-bar{position:sticky;top:0;z-index:100;background:#16213e;color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.nav-bar a{color:#e94560;text-decoration:none;font-weight:600;margin-left:14px}
+.nav-bar a:hover{text-decoration:underline}
+.howto{background:#fff8e6;border:1px solid #f5d985;border-radius:8px;padding:14px 22px;margin-bottom:22px}
+.howto h3{margin-bottom:6px}
+article.concept{border:1px solid #e3e6ef;border-left:4px solid #0f3460;border-radius:6px;padding:12px 16px;margin:10px 0;background:#fcfcff}
+article.concept .src{display:inline-block;font-size:11px;font-weight:600;color:#0f3460;background:#eaeefc;padding:2px 7px;border-radius:3px;margin-left:6px;vertical-align:middle}
+.defn{margin:4px 0 6px}
+.example{background:#eef7ee;border-left:3px solid #27ae60;padding:5px 10px;margin:6px 0;font-size:13.5px}
+.cluster-intro{font-style:italic;color:#555;margin:0 0 8px;font-size:13.5px}
+</style>
+</head>
+<body>
+
+<div class="nav-bar no-print">
+  <span>COMP 7650 Data Mining — Revision Sheet</span>
+  <span>
+    <a href="formulas.html">Formulas</a>
+    <a href="flashcards.html">Flashcards</a>
+    <a href="quiz.html">Take Quiz →</a>
+  </span>
+</div>
+
+<div class="container">
+
+<h1>COMP 7650 — Concept-First Revision Sheet</h1>
+<p class="subtitle">Final-exam revision · concepts grouped by chapter block · Hong Kong Baptist University</p>
+
+<div class="howto no-print">
+  <h3>How to use this sheet</h3>
+  <ul>
+    <li>Each card: <strong>Definition → Formula → Tiny worked example</strong> (numbers reused from the long-answer sheet).</li>
+    <li>Six clusters match the chapter blocks A–F (Data → Graph mining).</li>
+    <li>For ultra-short term ↔ definition drill, jump to <a href="flashcards.html">Flashcards</a>; then test yourself with the <a href="quiz.html">Quiz</a>.</li>
+  </ul>
+</div>
+
+<div class="toc no-print">
+  <strong>Jump to a cluster</strong>
+  <a href="#a">A · Data &amp; Proximity</a>
+  <a href="#b">B · Classification</a>
+  <a href="#c">C · Association</a>
+  <a href="#d">D · Clustering</a>
+  <a href="#e">E · Outliers</a>
+  <a href="#f">F · Graph Mining</a>
+</div>
+
+<!-- =========================================================== -->
+<h2 id="a">A · Data &amp; Proximity <span class="src" style="font-size:12px">Ch 1–2</span></h2>
+<p class="cluster-intro">Know your data before you mine it: attribute types, summary stats, normalisation, and distance/similarity measures.</p>
+
+<article class="concept">
+  <h3>Attribute types <span class="src">A1</span></h3>
+  <p class="defn"><strong>Nominal</strong> (labels only) · <strong>Ordinal</strong> (ordered, no meaningful diff) · <strong>Interval</strong> (diffs meaningful, no true zero) · <strong>Ratio</strong> (ratios meaningful, true zero).</p>
+  <div class="example">"1st, 2nd, 3rd in class" → <strong>ordinal</strong>. Temperature in °C → interval. Mass in kg → ratio.</div>
+</article>
+
+<article class="concept">
+  <h3>Five-number summary &amp; IQR <span class="src">A2</span></h3>
+  <p class="defn">Min, $Q_1$, median, $Q_3$, max. <strong>IQR</strong> $= Q_3 - Q_1$ — robust spread measure.</p>
+  <div class="example">Sorted ages 3,7,8,10,12,15,18,22,50 → median 12, $Q_1=8$, $Q_3=18$, IQR $=10$.</div>
+</article>
+
+<article class="concept">
+  <h3>Tukey 1.5·IQR outlier rule <span class="src">A3</span></h3>
+  <p class="defn">Flag $x$ as outlier if $x &lt; Q_1 - 1.5\cdot\text{IQR}$ or $x &gt; Q_3 + 1.5\cdot\text{IQR}$.</p>
+  <div class="formula">$[Q_1 - 1.5\,\text{IQR},\; Q_3 + 1.5\,\text{IQR}]$</div>
+  <div class="example">Above example: fences $[-7, 33]$ → <strong>50 is an outlier</strong>.</div>
+</article>
+
+<article class="concept">
+  <h3>Min–max normalization <span class="src">A4</span></h3>
+  <div class="formula">$v' = \dfrac{v - \min}{\max - \min}\;(\text{new\_max}-\text{new\_min}) + \text{new\_min}$</div>
+  <div class="example">Income $v=73000$, min $12000$, max $98000$ → $v' = 61000/86000 \approx 0.7093$.</div>
+</article>
+
+<article class="concept">
+  <h3>Z-score normalization <span class="src">A5</span></h3>
+  <div class="formula">$v' = (v - \mu)/\sigma$</div>
+  <div class="example">$v=73000$, $\mu=54000$, $\sigma=16000$ → $v' = 19000/16000 = 1.1875$.</div>
+</article>
+
+<article class="concept">
+  <h3>Decimal scaling <span class="src">A6</span></h3>
+  <p class="defn">$v' = v / 10^j$, choose smallest $j$ so $\max|v'| &lt; 1$.</p>
+  <div class="example">Max income 98000 → $j=5$, divisor $10^5$. Then $73000/10^5 = 0.73$.</div>
+</article>
+
+<article class="concept">
+  <h3>Minkowski family of distances <span class="src">A7</span></h3>
+  <div class="formula">$d_h(x,y) = \left(\sum_k |x_k - y_k|^h\right)^{1/h}$</div>
+  <p>$h=1$ Manhattan · $h=2$ Euclidean · $h\to\infty$ Chebyshev ($L_\infty = \max_k |x_k - y_k|$).</p>
+  <div class="example">$P_1=(1,2,3), P_4=(3,3,3)$: $d_1 = 3$, $d_2 = \sqrt{5} \approx 2.236$, $d_\infty = 2$. Always $d_\infty \le d_2 \le d_1$.</div>
+</article>
+
+<article class="concept">
+  <h3>Binary similarity: SMC vs Jaccard <span class="src">A8</span></h3>
+  <p class="defn">Counts $M_{11}, M_{10}, M_{01}, M_{00}$.</p>
+  <div class="formula">$\text{SMC} = \dfrac{M_{11}+M_{00}}{M_{11}+M_{10}+M_{01}+M_{00}}, \quad \text{Jaccard} = \dfrac{M_{11}}{M_{11}+M_{10}+M_{01}}$</div>
+  <p>Use <strong>Jaccard</strong> for asymmetric attributes (e.g., purchases — joint absence is uninformative).</p>
+  <div class="example">$u=(1,0,1,0), v=(1,1,0,0)$: $M_{11}=1, M_{10}=1, M_{01}=1, M_{00}=1$ → SMC $=0.5$, Jaccard $=1/3$.</div>
+</article>
+
+<article class="concept">
+  <h3>Cosine similarity <span class="src">A9</span></h3>
+  <div class="formula">$\cos(d_1, d_2) = \dfrac{d_1 \cdot d_2}{\|d_1\|\,\|d_2\|}$</div>
+  <p>Best for sparse text (TF) vectors — emphasises direction, not length.</p>
+  <div class="example">$u=(1,0,1,0), v=(1,1,0,0)$ → $\cos = 1/(\sqrt2 \cdot \sqrt2) = 0.5$.</div>
+</article>
+
+<!-- =========================================================== -->
+<h2 id="b">B · Classification <span class="src" style="font-size:12px">Ch 3–4</span></h2>
+<p class="cluster-intro">Supervised learning: build $x \mapsto y$ from labelled training data; pick splits / neighbours / probabilities, then evaluate.</p>
+
+<article class="concept">
+  <h3>Entropy &amp; information gain (ID3) <span class="src">B1</span></h3>
+  <div class="formula">$I(t) = -\sum_j p(j|t)\log_2 p(j|t), \quad \text{Gain}(A,T) = I(T) - \sum_v \tfrac{|T_v|}{|T|}\,I(T_v)$</div>
+  <div class="example">5Y/3N at root → $I = -\tfrac58\log_2\tfrac58 - \tfrac38\log_2\tfrac38 \approx 0.954$. Splitting by Outlook: Gain $\approx 0.266$ &gt; Windy 0.159 → ID3 picks <strong>Outlook</strong>.</div>
+</article>
+
+<article class="concept">
+  <h3>Gain ratio (C4.5) <span class="src">B2</span></h3>
+  <p class="defn">Penalises high-cardinality splits.</p>
+  <div class="formula">$\text{SplitInfo}(A) = -\sum_v \tfrac{|T_v|}{|T|}\log_2 \tfrac{|T_v|}{|T|}, \quad \text{GainRatio} = \text{Gain}/\text{SplitInfo}$</div>
+</article>
+
+<article class="concept">
+  <h3>Gini index (CART) <span class="src">B3</span></h3>
+  <div class="formula">$\text{Gini}(t) = 1 - \sum_j p(j|t)^2, \quad \text{Gini}_{\text{split}} = \sum_i \tfrac{n_i}{n}\,\text{Gini}(\text{child}_i)$</div>
+  <p>CART picks the binary split with <strong>lowest</strong> $\text{Gini}_{\text{split}}$.</p>
+  <div class="example">Root 5Y/3N → Gini $= 1 - 0.625^2 - 0.375^2 = 0.46875$. Split on Windy → $\text{Gini}_{\text{split}} = 11/30 \approx 0.367$.</div>
+</article>
+
+<article class="concept">
+  <h3>k-NN classification <span class="src">B4</span></h3>
+  <p class="defn">Lazy learner: classify $q$ by majority vote of its $k$ nearest training points (Euclidean usual). Standardise features so scale doesn't dominate.</p>
+  <div class="example">Query $(5,4)$, 3 “+” at $\{(1,2),(2,1),(3,3)\}$ and 2 “−” at $\{(6,5),(7,7)\}$. Nearest is $(6,5)$ ($\sqrt2$). $k{=}1,3,5$ all predict <strong>−</strong>.</div>
+</article>
+
+<article class="concept">
+  <h3>Naive Bayes <span class="src">B5</span></h3>
+  <div class="formula">$\hat{C} = \arg\max_C P(C)\prod_i P(A_i|C)$</div>
+  <p>Conditional independence of features given class. <strong>Zero counts</strong> wipe the posterior — fix with Laplace smoothing.</p>
+  <div class="example">$P(+)=P(-)=0.5$, features $(1,0,1)$: score$_+ = 0.5\cdot0.8\cdot0.7\cdot0.6 = 0.168$, score$_- = 0.5\cdot0.2\cdot0.1\cdot0.4 = 0.004$ → predict <strong>+</strong>.</div>
+</article>
+
+<article class="concept">
+  <h3>Confusion matrix &amp; metrics <span class="src">B6</span></h3>
+  <div class="formula">$\text{Acc} = \tfrac{TP+TN}{N},\;\; P = \tfrac{TP}{TP+FP},\;\; R = \tfrac{TP}{TP+FN},\;\; F_1 = \tfrac{2PR}{P+R}$</div>
+  <div class="example">TP=30, FN=20, FP=10, TN=40 → Acc 0.70, Prec 0.75, Recall 0.60, F1 ≈ 0.667.</div>
+</article>
+
+<article class="concept">
+  <h3>Cost-sensitive evaluation <span class="src">B7</span></h3>
+  <div class="formula">$\text{TotalCost} = \sum_{i,j} C(\hat{y}{=}i \mid y{=}j) \cdot n_{ij}$</div>
+  <div class="example">Cost FN=5, FP=1, correct=0. With FN=20, FP=10 → cost $= 20\cdot5 + 10\cdot1 = 110$.</div>
+</article>
+
+<!-- =========================================================== -->
+<h2 id="c">C · Association rules <span class="src" style="font-size:12px">Ch 5–6</span></h2>
+<p class="cluster-intro">Find patterns $X \to Y$ in transaction data: support → confidence → lift, mined efficiently with Apriori or FP-growth.</p>
+
+<article class="concept">
+  <h3>Support, confidence, lift <span class="src">C1</span></h3>
+  <div class="formula">$s(X) = \tfrac{\sigma(X)}{|D|}, \quad c(X{\to}Y) = \tfrac{\sigma(X\cup Y)}{\sigma(X)}, \quad \text{Lift} = \tfrac{c(X{\to}Y)}{s(Y)}$</div>
+  <p>Lift $&gt;1$: positive association. Lift $=1$: independent. Lift $&lt;1$: negative.</p>
+  <div class="example">$s(\text{Tea})=0.2$, $s(\text{Coffee})=0.5$, $s(\text{Tea,Coffee})=0.12$ → $c = 0.6$, lift $= 1.2$ → <strong>positive</strong>.</div>
+</article>
+
+<article class="concept">
+  <h3>Apriori principle (anti-monotone) <span class="src">C2</span></h3>
+  <p class="defn">If $X\subseteq Z$ then $s(X) \ge s(Z)$. So <strong>any subset of a frequent set is frequent</strong>; equivalently, any superset of an infrequent set is infrequent → prune aggressively.</p>
+</article>
+
+<article class="concept">
+  <h3>Apriori algorithm <span class="src">C3</span></h3>
+  <p class="defn">Iteratively build $L_k$ from $L_{k-1}$: <strong>join</strong> (pairs sharing first $k{-}2$ items) → <strong>prune</strong> (drop candidates with any infrequent $(k{-}1)$-subset) → <strong>count</strong> (DB scan).</p>
+  <div class="example">6 transactions, minsup count 3 → $L_1 = \{A(4),B(5),C(5),D(3)\}$; $L_2$ keeps AB(3), AC(3), AD(3), BC(4); $L_3$: only ABC, count 2 → <strong>$L_3 = \emptyset$</strong>.</div>
+</article>
+
+<article class="concept">
+  <h3>FP-growth <span class="src">C4</span></h3>
+  <p class="defn">Avoid candidate generation: 2 DB scans build a compact <strong>FP-tree</strong> (header table + linked nodes); mine recursively via <strong>conditional pattern bases</strong>.</p>
+</article>
+
+<article class="concept">
+  <h3>Closed vs maximal frequent <span class="src">C5</span></h3>
+  <p class="defn"><strong>Closed</strong>: no proper superset has the same support. <strong>Maximal</strong>: no proper superset is frequent. Maximal $\subseteq$ Closed.</p>
+  <div class="example">If $\sigma(\{A,B\})=3$ but $\sigma(\{A,B,C\})=2$ → $\{A,B\}$ is closed but not maximal; $\{A,B,C\}$ (no frequent superset) is maximal.</div>
+</article>
+
+<!-- =========================================================== -->
+<h2 id="d">D · Clustering <span class="src" style="font-size:12px">Ch 7–8</span></h2>
+<p class="cluster-intro">Unsupervised grouping: maximise intra-cluster similarity, minimise inter-cluster similarity.</p>
+
+<article class="concept">
+  <h3>k-means &amp; SSE <span class="src">D1</span></h3>
+  <p class="defn">Alternate <strong>assign</strong> each $x$ to nearest centroid, <strong>update</strong> centroids = cluster means. Converges to a local SSE minimum.</p>
+  <div class="formula">$\text{SSE} = \sum_{i=1}^K \sum_{x \in C_i} \|x - m_i\|^2$</div>
+  <div class="example">1D $\{2,4,10,12,20,22\}$, init $m_1{=}3, m_2{=}18$ → after 2 iters clusters $\{2,4,10\}$ ($m_1{=}16/3$) and $\{12,20,22\}$ ($m_2{=}18$); SSE $= 272/3 \approx 90.67$.</div>
+</article>
+
+<article class="concept">
+  <h3>Sequential / online k-means <span class="src">D2</span></h3>
+  <div class="formula">$m_i \leftarrow m_i + \tfrac{1}{n_i}(x - m_i)$ &nbsp; after each new point</div>
+  <div class="example">Start $m=5$. Present 8 → $m=8$ ($n{=}1$). Present 2 → $m=8+\tfrac12(-6)=5$. Present 10 → $m=5+\tfrac13(5) \approx 6.667$.</div>
+</article>
+
+<article class="concept">
+  <h3>Hierarchical clustering &amp; linkages <span class="src">D3</span></h3>
+  <p class="defn">Agglomerative bottom-up via dendrogram. Linkage $d(A,B)$:</p>
+  <ul>
+    <li><strong>MIN / single</strong>: $\min$ — long chains.</li>
+    <li><strong>MAX / complete</strong>: $\max$ — compact, small diameter.</li>
+    <li><strong>Group average / centroid / Ward</strong>: middle ground; Ward minimises SSE increase.</li>
+  </ul>
+  <div class="example">1D points 6,12,18,24,30,42,48 — adjacent gaps 6,6,6,6,12,6. Cut largest gap (12) → clusters <strong>{6..30}</strong> and <strong>{42,48}</strong>.</div>
+</article>
+
+<article class="concept">
+  <h3>Polythetic divisive split <span class="src">D4</span></h3>
+  <div class="formula">$D(x,S) = \tfrac{1}{|S\setminus\{x\}|}\sum_{y \in S\setminus\{x\}} d(x,y), \quad \Delta_x = D(x,B) - D(x,A)$</div>
+  <p>Move the point with largest $\Delta_x &gt; 0$ from $B$ to $A$.</p>
+  <div class="example">$A=\{1,2\}$, $B=\{10,100\}$. $\Delta_{10} = 90 - 8.5 = 81.5$ &gt; 0. $\Delta_{100} = 90 - 98.5 = -8.5$. → Move <strong>10</strong>.</div>
+</article>
+
+<article class="concept">
+  <h3>DBSCAN <span class="src">D5</span></h3>
+  <p class="defn">Parameters <strong>Eps</strong>, <strong>MinPts</strong>. Point $p$ is:</p>
+  <ul>
+    <li><strong>core</strong> if $|N_{\text{Eps}}(p)| \ge \text{MinPts}$</li>
+    <li><strong>border</strong> if in Eps-ball of a core but not core itself</li>
+    <li><strong>noise</strong> otherwise</li>
+  </ul>
+  <p>Handles arbitrary-shape clusters and noise; struggles with strongly varying density.</p>
+  <div class="example">2D points {(1,1),(2,2),(3,1)} and {(8,8),(9,9),(10,8)} with Eps=3, MinPts=2 → two clusters, <strong>no noise</strong>, all core.</div>
+</article>
+
+<!-- =========================================================== -->
+<h2 id="e">E · Outlier detection <span class="src" style="font-size:12px">Ch 9</span></h2>
+<p class="cluster-intro">Find rare deviating objects: statistical thresholds, distance/density-based scores, or cluster-based residuals.</p>
+
+<article class="concept">
+  <h3>Outlier-detection taxonomy <span class="src">E1</span></h3>
+  <ul>
+    <li><strong>Statistical</strong>: parametric (Gaussian tails, $z$-score). Needs distribution assumption.</li>
+    <li><strong>Distance-based</strong>: too few neighbours within $\varepsilon$. Misses local outliers.</li>
+    <li><strong>Density-based (LOF)</strong>: compares local density to neighbours' — handles varying density.</li>
+    <li><strong>Clustering-based</strong>: small clusters or far-from-mass points.</li>
+  </ul>
+</article>
+
+<article class="concept">
+  <h3>Distance-based on a line <span class="src">E2</span></h3>
+  <p class="defn">$p$ is outlier if fewer than MinPts other points within distance $\varepsilon$.</p>
+  <div class="example">Points 1,2,3,10,11,12,40 with $\varepsilon{=}2$, MinPts=2. Only <strong>40</strong> has 0 neighbours within 2 → outlier.</div>
+</article>
+
+<article class="concept">
+  <h3>k-distance &amp; reachability distance <span class="src">E3</span></h3>
+  <div class="formula">$\text{reach\_dist}_k(p,o) = \max\{\,\text{k-distance}(o),\; d(p,o)\,\}$</div>
+  <p>Smooths small distances inside dense regions up to the $o$-side density floor.</p>
+</article>
+
+<article class="concept">
+  <h3>LOF (Local Outlier Factor) <span class="src">E4</span></h3>
+  <div class="formula">$\text{lrd}_k(p) = 1\Big/\Big(\tfrac{1}{|N_k(p)|}\sum_{o\in N_k(p)} \text{reach\_dist}_k(p,o)\Big)$</div>
+  <div class="formula">$\text{LOF}_k(p) = \tfrac{1}{|N_k(p)|}\sum_{o\in N_k(p)} \tfrac{\text{lrd}_k(o)}{\text{lrd}_k(p)}$</div>
+  <p>LOF $\approx 1$: same density as neighbours. LOF $&gt; 1$: neighbours denser than $p$ → likely <strong>local outlier</strong>.</p>
+  <div class="example">Line 1,2,3,10,11 with $k{=}2$: $\text{lrd}(10) = \text{lrd}(11) = 2/15$, $\text{lrd}(3) = 2/3$ → $\text{LOF}_2(10) = \tfrac12(1 + 5) = \mathbf{3}$ (outlier).</div>
+</article>
+
+<!-- =========================================================== -->
+<h2 id="f">F · Graph mining <span class="src" style="font-size:12px">Ch 10</span></h2>
+<p class="cluster-intro">Networks $G=(V,E)$: structural properties, centrality, communities, link prediction, diffusion.</p>
+
+<article class="concept">
+  <h3>Degree &amp; closeness centrality <span class="src">F1</span></h3>
+  <div class="formula">$\text{normDeg}(v) = \dfrac{\deg(v)}{|V|-1}, \quad C_C(v) = \dfrac{|V|-1}{\sum_{u\ne v} d(v,u)}$</div>
+  <div class="example">V={a,b,c,d}, edges ab,ac,bc,bd. From $c$: $d=1,1,2$, sum=4 → $C_C(c) = 3/4 = 0.75$. norm-deg $= 2/3$.</div>
+</article>
+
+<article class="concept">
+  <h3>Local clustering coefficient <span class="src">F2</span></h3>
+  <div class="formula">$C(v) = \dfrac{2 \cdot |\{\text{edges among neighbours of }v\}|}{k_v(k_v - 1)}$</div>
+  <div class="example">$b$ has neighbours $\{a,c,d\}$; only edge ac among them → $C(b) = 2\cdot1/(3\cdot2) = 1/3$.</div>
+</article>
+
+<article class="concept">
+  <h3>Link prediction scores <span class="src">F3</span></h3>
+  <ul>
+    <li><strong>Common neighbours</strong>: $|N(x)\cap N(y)|$</li>
+    <li><strong>Adamic/Adar</strong>: $\sum_{z\in N(x)\cap N(y)} 1/\log|N(z)|$ — down-weight popular hubs.</li>
+    <li><strong>Katz</strong>: $\sum_\ell \beta^\ell \cdot \#\text{paths}_\ell(x,y)$.</li>
+  </ul>
+  <div class="example">Non-edge (A,E) with $N(A)\cap N(E)=\{D\}$, $\deg(D)=4$ → CN $=1$, AA $= 1/\log 4 \approx 0.721$.</div>
+</article>
+
+<article class="concept">
+  <h3>Cliques &amp; CPM communities <span class="src">F4</span></h3>
+  <p class="defn"><strong>$k$-clique percolation</strong>: two $k$-cliques are adjacent if they share $k-1$ vertices; connected components form (possibly overlapping) communities.</p>
+  <div class="example">Triangles {1,2,3} and {3,4,5} share only vertex 3 ($&lt; k{-}1=2$) → <strong>2 separate communities</strong>.</div>
+</article>
+
+<article class="concept">
+  <h3>Diffusion: LTM vs ICM <span class="src">F5</span></h3>
+  <ul>
+    <li><strong>LTM</strong> (Linear Threshold): $v$ activates when $\sum_{u\in\text{active }N(v)} b(u,v) \ge \theta_v$.</li>
+    <li><strong>ICM</strong> (Independent Cascade): each newly active $u$ tries <strong>once</strong> to activate each inactive neighbour with probability $p_{u,v}$.</li>
+  </ul>
+  <div class="example">ICM seed $\{a\}$, $p(a{\to}b){=}0.5$ succeeds, $p(a{\to}c){=}0.5$ fails, $p(b{\to}d){=}1$ succeeds → final active <strong>{a,b,d}</strong>.</div>
+</article>
+
+<article class="concept">
+  <h3>Scale-free &amp; small-world <span class="src">F6</span></h3>
+  <p class="defn">Many real networks: <strong>power-law</strong> degree distribution (a few hubs, many low-degree nodes), and <strong>small average path length</strong> despite locally clustered structure.</p>
+</article>
+
+<p class="no-print" style="margin-top:32px;text-align:center;color:#888;font-size:12.5px">
+Source: <code>data mining/revision/*.md</code> &nbsp;·&nbsp; Math via MathJax CDN &nbsp;·&nbsp; <a href="quiz.html">Test yourself →</a>
+</p>
+
+</div>
+</body>
+</html>

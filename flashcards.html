@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMP 7650 — Flashcards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f5;color:#1a1a2e;line-height:1.55}
+.nav-bar{position:sticky;top:0;z-index:100;background:#16213e;color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.nav-bar a{color:#e94560;text-decoration:none;font-weight:600;margin-left:14px}
+.container{max-width:780px;margin:24px auto;padding:0 16px}
+h1{text-align:center;color:#16213e;font-size:24px;margin-bottom:6px}
+.subtitle{text-align:center;color:#555;font-size:13.5px;margin-bottom:18px}
+.filters{background:#fff;border-radius:10px;padding:14px 18px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.filters span{font-size:13px;color:#555;margin-right:6px}
+.chip{padding:6px 14px;border:1.5px solid #0f3460;background:#fff;color:#0f3460;border-radius:20px;cursor:pointer;font-size:13px;font-weight:600}
+.chip.active{background:#0f3460;color:#fff}
+
+.card{background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(15,52,96,.12);padding:42px 30px;min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;user-select:none;border-top:5px solid #e94560;transition:transform .12s}
+.card:active{transform:scale(.99)}
+.card .badge{position:absolute;top:14px;right:18px;background:#0f3460;color:#fff;font-size:11px;padding:3px 9px;border-radius:12px;letter-spacing:.5px}
+.card-wrap{position:relative;margin-bottom:14px}
+.card-side{font-size:11.5px;color:#888;letter-spacing:1.2px;margin-bottom:14px;text-transform:uppercase}
+.term{font-size:24px;font-weight:700;color:#16213e}
+.defn{font-size:16px;color:#1a1a2e;line-height:1.6}
+.hint{margin-top:18px;font-size:12px;color:#999;font-style:italic}
+
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.btn{background:#0f3460;color:#fff;border:none;padding:11px 22px;font-size:14px;border-radius:8px;cursor:pointer;font-weight:600}
+.btn:disabled{background:#aaa;cursor:not-allowed}
+.btn.alt{background:#fff;color:#0f3460;border:1.5px solid #0f3460}
+.counter{font-size:13px;color:#555}
+.empty{text-align:center;padding:50px;color:#888}
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+  <span>COMP 7650 — Flashcards</span>
+  <span>
+    <a href="summary.html">Concept cards</a>
+    <a href="formulas.html">Formulas</a>
+    <a href="quiz.html">Take Quiz →</a>
+  </span>
+</div>
+
+<div class="container">
+  <h1>Flashcards</h1>
+  <p class="subtitle">Click the card to flip · use buttons or ← → keys to navigate</p>
+
+  <div class="filters">
+    <span>Cluster:</span>
+    <button class="chip active" data-c="ALL">All</button>
+    <button class="chip" data-c="A">A · Data</button>
+    <button class="chip" data-c="B">B · Classification</button>
+    <button class="chip" data-c="C">C · Association</button>
+    <button class="chip" data-c="D">D · Clustering</button>
+    <button class="chip" data-c="E">E · Outliers</button>
+    <button class="chip" data-c="F">F · Graph</button>
+    <button class="chip" id="shuffleBtn" style="border-color:#e94560;color:#e94560">⤭ Shuffle</button>
+  </div>
+
+  <div class="card-wrap">
+    <div class="card" id="card">
+      <div class="card-side" id="side">TERM</div>
+      <div class="term" id="content">Loading…</div>
+      <div class="hint">click to flip</div>
+      <div class="badge" id="badge"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn alt" id="prev">← Prev</button>
+    <span class="counter" id="counter">0 / 0</span>
+    <button class="btn" id="next">Next →</button>
+  </div>
+</div>
+
+<script src="flashcards.js"></script>
+<script>
+let pool = FLASHCARDS.slice();
+let idx = 0, showingTerm = true;
+
+const card = document.getElementById('card');
+const side = document.getElementById('side');
+const content = document.getElementById('content');
+const badge = document.getElementById('badge');
+const counter = document.getElementById('counter');
+
+function render() {
+  if (pool.length === 0) {
+    side.textContent = '';
+    content.innerHTML = '<div class="empty">No cards in this cluster.</div>';
+    badge.textContent = '';
+    counter.textContent = '0 / 0';
+    return;
+  }
+  const c = pool[idx];
+  badge.textContent = 'Cluster ' + c.cluster;
+  if (showingTerm) {
+    side.textContent = 'TERM';
+    content.className = 'term';
+    content.textContent = c.term;
+  } else {
+    side.textContent = 'DEFINITION';
+    content.className = 'defn';
+    content.textContent = c.definition;
+  }
+  counter.textContent = (idx + 1) + ' / ' + pool.length;
+}
+
+function flip() { showingTerm = !showingTerm; render(); }
+function next() { if (pool.length === 0) return; idx = (idx + 1) % pool.length; showingTerm = true; render(); }
+function prev() { if (pool.length === 0) return; idx = (idx - 1 + pool.length) % pool.length; showingTerm = true; render(); }
+
+card.addEventListener('click', flip);
+document.getElementById('next').addEventListener('click', next);
+document.getElementById('prev').addEventListener('click', prev);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') next();
+  else if (e.key === 'ArrowLeft') prev();
+  else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
+});
+
+document.querySelectorAll('.chip[data-c]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.chip[data-c]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const c = btn.dataset.c;
+    pool = (c === 'ALL') ? FLASHCARDS.slice() : FLASHCARDS.filter(x => x.cluster === c);
+    idx = 0; showingTerm = true; render();
+  });
+});
+
+document.getElementById('shuffleBtn').addEventListener('click', () => {
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  idx = 0; showingTerm = true; render();
+});
+
+render();
+</script>
+</body>
+</html>

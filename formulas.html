@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMP 7650 Data Mining — Formula Reference</title>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(','\\)'],['$','$']], displayMath: [['\\[','\\]'],['$$','$$']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+@media print { .no-print { display:none } body { font-size:11pt } article.fc { page-break-inside:avoid } }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.55;color:#1a1a2e;background:#f0f2f5}
+.container{max-width:920px;margin:0 auto;background:#fff;padding:36px 56px;box-shadow:0 2px 24px rgba(0,0,0,.08)}
+h1{text-align:center;font-size:24px;color:#16213e;margin-bottom:4px}
+.subtitle{text-align:center;color:#555;margin-bottom:22px;font-size:13px}
+h2{font-size:18px;color:#0f3460;border-bottom:3px solid #e94560;padding-bottom:5px;margin:28px 0 12px}
+.toc{background:#f4f6fb;padding:14px 22px;border-radius:8px;margin-bottom:22px;font-size:13.5px}
+.toc strong{display:block;color:#0f3460;margin-bottom:4px}
+.toc a{color:#0f3460;text-decoration:none;margin-right:14px;display:inline-block}
+.nav-bar{position:sticky;top:0;z-index:100;background:#16213e;color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.nav-bar a{color:#e94560;text-decoration:none;font-weight:600;margin-left:14px}
+article.fc{border:1px solid #e3e6ef;border-left:4px solid #0f3460;border-radius:6px;padding:10px 16px;margin:9px 0;background:#fcfcff}
+.fc-name{font-size:14px;font-weight:700;color:#16213e;margin-bottom:2px}
+.fc-when{font-size:12.5px;color:#555;margin-top:4px;font-style:italic}
+.formula{background:#f8f8fc;border-left:3px solid #e94560;padding:6px 12px;margin:6px 0;font-size:14px;overflow-x:auto;text-align:center}
+ul{margin:4px 0 4px 22px;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="nav-bar no-print">
+  <span>COMP 7650 — Formula Reference</span>
+  <span>
+    <a href="summary.html">Concept cards</a>
+    <a href="flashcards.html">Flashcards</a>
+    <a href="quiz.html">Take Quiz →</a>
+  </span>
+</div>
+
+<div class="container">
+<h1>Formula Reference</h1>
+<p class="subtitle">All formulas needed for the 3-hour closed-book exam · grouped by chapter block</p>
+
+<div class="toc no-print">
+  <strong>Jump to a cluster</strong>
+  <a href="#a">A · Data &amp; Proximity</a>
+  <a href="#b">B · Classification</a>
+  <a href="#c">C · Association</a>
+  <a href="#d">D · Clustering</a>
+  <a href="#e">E · Outliers</a>
+  <a href="#f">F · Graph Mining</a>
+</div>
+
+<!-- A -->
+<h2 id="a">A · Data &amp; Proximity</h2>
+
+<article class="fc"><div class="fc-name">Sample mean</div>
+<div class="formula">$\bar{x} = \tfrac{1}{n}\sum_{i=1}^n x_i$</div>
+<div class="fc-when">Centre of a numeric attribute; sensitive to outliers.</div></article>
+
+<article class="fc"><div class="fc-name">Sample variance</div>
+<div class="formula">$s^2 = \tfrac{1}{n}\sum_i (x_i - \bar{x})^2$ &nbsp; (slides may use $n{-}1$)</div>
+<div class="fc-when">Spread of a numeric attribute. Std dev $\sigma = \sqrt{s^2}$.</div></article>
+
+<article class="fc"><div class="fc-name">IQR &amp; Tukey fences</div>
+<div class="formula">$\text{IQR} = Q_3 - Q_1$ &nbsp;·&nbsp; outlier if $x \notin [Q_1 - 1.5\,\text{IQR},\; Q_3 + 1.5\,\text{IQR}]$</div>
+<div class="fc-when">Robust 1D outlier rule.</div></article>
+
+<article class="fc"><div class="fc-name">Min–max normalization</div>
+<div class="formula">$v' = \dfrac{v - \min}{\max - \min}(\text{new\_max} - \text{new\_min}) + \text{new\_min}$</div>
+<div class="fc-when">Map to fixed range, usually $[0,1]$.</div></article>
+
+<article class="fc"><div class="fc-name">Z-score normalization</div>
+<div class="formula">$v' = (v - \mu)/\sigma$</div>
+<div class="fc-when">Scale to mean 0, std 1; required when distance metric mixes attributes of different units.</div></article>
+
+<article class="fc"><div class="fc-name">Decimal scaling</div>
+<div class="formula">$v' = v / 10^j$, smallest $j$ with $\max|v'| &lt; 1$</div>
+<div class="fc-when">Quick rescaling that preserves digit alignment.</div></article>
+
+<article class="fc"><div class="fc-name">Minkowski distance</div>
+<div class="formula">$d_h(x,y) = \left(\sum_k |x_k - y_k|^h\right)^{1/h}$</div>
+<div class="fc-when">$h{=}1$ Manhattan · $h{=}2$ Euclidean · $h{\to}\infty$ Chebyshev $L_\infty = \max_k |x_k - y_k|$.</div></article>
+
+<article class="fc"><div class="fc-name">SMC &amp; Jaccard (binary)</div>
+<div class="formula">$\text{SMC} = \dfrac{M_{11}+M_{00}}{M_{11}+M_{10}+M_{01}+M_{00}}, \quad J = \dfrac{M_{11}}{M_{11}+M_{10}+M_{01}}$</div>
+<div class="fc-when">Use Jaccard when joint absence ($M_{00}$) is uninformative.</div></article>
+
+<article class="fc"><div class="fc-name">Cosine similarity</div>
+<div class="formula">$\cos(d_1,d_2) = \dfrac{d_1 \cdot d_2}{\|d_1\|\,\|d_2\|}$</div>
+<div class="fc-when">Sparse high-dimensional vectors (text TF/IDF) — measures angle, ignores magnitude.</div></article>
+
+<!-- B -->
+<h2 id="b">B · Classification</h2>
+
+<article class="fc"><div class="fc-name">Entropy at node $t$</div>
+<div class="formula">$I(t) = -\sum_j p(j|t) \log_2 p(j|t)$</div>
+<div class="fc-when">Impurity for ID3. Pure node → 0.</div></article>
+
+<article class="fc"><div class="fc-name">Information after split</div>
+<div class="formula">$\text{Info}(A,T) = \sum_v \tfrac{|T_v|}{|T|}\, I(T_v)$</div>
+<div class="fc-when">Weighted entropy of children after splitting on $A$.</div></article>
+
+<article class="fc"><div class="fc-name">Information gain (ID3)</div>
+<div class="formula">$\text{Gain}(A,T) = I(T) - \text{Info}(A,T)$</div>
+<div class="fc-when">Pick attribute with <strong>largest</strong> Gain.</div></article>
+
+<article class="fc"><div class="fc-name">Split information &amp; Gain ratio (C4.5)</div>
+<div class="formula">$\text{SplitInfo}(A) = -\sum_v \tfrac{|T_v|}{|T|} \log_2 \tfrac{|T_v|}{|T|}, \quad \text{GainRatio} = \dfrac{\text{Gain}(A,T)}{\text{SplitInfo}(A)}$</div>
+<div class="fc-when">Penalises high-cardinality attributes that artificially boost Gain.</div></article>
+
+<article class="fc"><div class="fc-name">Gini index &amp; weighted Gini split (CART)</div>
+<div class="formula">$\text{Gini}(t) = 1 - \sum_j p(j|t)^2, \quad \text{Gini}_{\text{split}} = \sum_i \tfrac{n_i}{n} \text{Gini}(\text{child}_i)$</div>
+<div class="fc-when">CART picks split with <strong>lowest</strong> $\text{Gini}_{\text{split}}$.</div></article>
+
+<article class="fc"><div class="fc-name">Misclassification error</div>
+<div class="formula">$E(t) = 1 - \max_j p(j|t)$</div>
+<div class="fc-when">Alternative impurity; less sensitive than Gini/entropy.</div></article>
+
+<article class="fc"><div class="fc-name">Bayes' theorem</div>
+<div class="formula">$P(A|B) = \dfrac{P(B|A)\,P(A)}{P(B)}$</div></article>
+
+<article class="fc"><div class="fc-name">Naive Bayes prediction</div>
+<div class="formula">$\hat{C} = \arg\max_C P(C) \prod_i P(A_i | C)$</div>
+<div class="fc-when">Conditional independence given class. Apply <strong>Laplace smoothing</strong> for zero counts.</div></article>
+
+<article class="fc"><div class="fc-name">Confusion-matrix metrics</div>
+<div class="formula">$\text{Acc} = \tfrac{TP+TN}{N},\;\; P = \tfrac{TP}{TP+FP},\;\; R = \tfrac{TP}{TP+FN},\;\; F_1 = \tfrac{2PR}{P+R}$</div></article>
+
+<article class="fc"><div class="fc-name">Total cost</div>
+<div class="formula">$\text{Cost} = \sum_{i,j} C(\hat{y}{=}i \mid y{=}j) \cdot n_{ij}$</div>
+<div class="fc-when">Use cost matrix when FN/FP have different real-world cost.</div></article>
+
+<!-- C -->
+<h2 id="c">C · Association rules</h2>
+
+<article class="fc"><div class="fc-name">Support</div>
+<div class="formula">$s(X) = \sigma(X)/|D|$ &nbsp;·&nbsp; $s(X{\to}Y) = \sigma(X \cup Y)/|D|$</div></article>
+
+<article class="fc"><div class="fc-name">Confidence</div>
+<div class="formula">$c(X{\to}Y) = \dfrac{\sigma(X \cup Y)}{\sigma(X)} = P(Y | X)$</div></article>
+
+<article class="fc"><div class="fc-name">Lift / interest</div>
+<div class="formula">$\text{Lift}(X{\to}Y) = \dfrac{c(X{\to}Y)}{s(Y)} = \dfrac{P(X \wedge Y)}{P(X)\,P(Y)}$</div>
+<div class="fc-when">Lift $&gt;1$ positive · $=1$ independent · $&lt;1$ negative association.</div></article>
+
+<article class="fc"><div class="fc-name">Apriori principle (anti-monotone)</div>
+<div class="formula">$X \subseteq Z \;\Rightarrow\; s(X) \ge s(Z)$</div>
+<div class="fc-when">Frequent ⇒ all subsets frequent. Infrequent ⇒ all supersets infrequent (prune).</div></article>
+
+<!-- D -->
+<h2 id="d">D · Clustering</h2>
+
+<article class="fc"><div class="fc-name">SSE (k-means objective)</div>
+<div class="formula">$\text{SSE} = \sum_{i=1}^K \sum_{x \in C_i} \|x - m_i\|^2$</div>
+<div class="fc-when">Squared Euclidean to centroid. Decreases each batch k-means iteration.</div></article>
+
+<article class="fc"><div class="fc-name">Sequential / online k-means update</div>
+<div class="formula">$m_i \leftarrow m_i + \tfrac{1}{n_i}(x - m_i)$</div>
+<div class="fc-when">Apply after each new point assigned to cluster $i$ ($n_i$ = points seen so far).</div></article>
+
+<article class="fc"><div class="fc-name">Hierarchical linkage between clusters $A$, $B$</div>
+<ul>
+  <li>MIN / single: $\min_{x\in A, y\in B} d(x,y)$ — chaining</li>
+  <li>MAX / complete: $\max_{x\in A, y\in B} d(x,y)$ — compact</li>
+  <li>Group average: $\frac{1}{|A||B|}\sum_{x,y} d(x,y)$</li>
+  <li>Ward: minimise $\Delta\text{SSE}$ from merging</li>
+</ul>
+</article>
+
+<article class="fc"><div class="fc-name">Polythetic divisive split</div>
+<div class="formula">$D(x,S) = \tfrac{1}{|S\setminus\{x\}|} \sum_{y \in S\setminus\{x\}} d(x,y), \quad \Delta_x = D(x,B) - D(x,A)$</div>
+<div class="fc-when">Move point with largest $\Delta_x &gt; 0$ from $B$ to $A$.</div></article>
+
+<article class="fc"><div class="fc-name">DBSCAN labels</div>
+<ul>
+  <li><strong>core</strong>: $|N_{\text{Eps}}(p)| \ge \text{MinPts}$</li>
+  <li><strong>border</strong>: in Eps-ball of a core but not core</li>
+  <li><strong>noise</strong>: neither</li>
+</ul>
+</article>
+
+<!-- E -->
+<h2 id="e">E · Outliers (LOF)</h2>
+
+<article class="fc"><div class="fc-name">k-distance(p)</div>
+<div class="fc-when">Distance from $p$ to its $k$-th nearest neighbour (with tie-handling per slides).</div></article>
+
+<article class="fc"><div class="fc-name">Reachability distance</div>
+<div class="formula">$\text{reach\_dist}_k(p,o) = \max\{\,\text{k-distance}(o),\; d(p,o)\,\}$</div>
+<div class="fc-when">Always at least the $o$-side k-distance — smooths small distances inside dense regions.</div></article>
+
+<article class="fc"><div class="fc-name">Local reachability density</div>
+<div class="formula">$\text{lrd}_k(p) = 1\Big/\Big(\tfrac{1}{|N_k(p)|} \sum_{o \in N_k(p)} \text{reach\_dist}_k(p, o)\Big)$</div></article>
+
+<article class="fc"><div class="fc-name">Local Outlier Factor</div>
+<div class="formula">$\text{LOF}_k(p) = \tfrac{1}{|N_k(p)|} \sum_{o \in N_k(p)} \dfrac{\text{lrd}_k(o)}{\text{lrd}_k(p)}$</div>
+<div class="fc-when">$\approx 1$ inlier · $&gt;1$ local outlier (neighbours denser than $p$).</div></article>
+
+<!-- F -->
+<h2 id="f">F · Graph mining</h2>
+
+<article class="fc"><div class="fc-name">Normalized degree (undirected)</div>
+<div class="formula">$\dfrac{\deg(v)}{|V| - 1}$</div></article>
+
+<article class="fc"><div class="fc-name">Closeness centrality</div>
+<div class="formula">$C_C(v) = \dfrac{|V| - 1}{\sum_{u \ne v} d(v, u)}$</div>
+<div class="fc-when">Inverse of average shortest-path distance to other nodes.</div></article>
+
+<article class="fc"><div class="fc-name">Local clustering coefficient</div>
+<div class="formula">$C(v) = \dfrac{2 \cdot |\{\text{edges among neighbours of }v\}|}{k_v (k_v - 1)}$</div>
+<div class="fc-when">Triangle density around $v$.</div></article>
+
+<article class="fc"><div class="fc-name">Common neighbours (link prediction)</div>
+<div class="formula">$\text{CN}(x, y) = |N(x) \cap N(y)|$</div></article>
+
+<article class="fc"><div class="fc-name">Adamic / Adar</div>
+<div class="formula">$\text{AA}(x,y) = \sum_{z \in N(x) \cap N(y)} \dfrac{1}{\log |N(z)|}$</div>
+<div class="fc-when">Down-weight high-degree shared neighbours.</div></article>
+
+<article class="fc"><div class="fc-name">Katz score</div>
+<div class="formula">$\text{Katz}(x,y) = \sum_{\ell \ge 1} \beta^\ell \cdot \#\text{paths}_\ell(x,y), \;\; 0 &lt; \beta &lt; 1$</div>
+<div class="fc-when">Discounts longer paths.</div></article>
+
+<article class="fc"><div class="fc-name">LTM activation rule</div>
+<div class="formula">$v$ activates when $\sum_{u \in \text{active }N(v)} b(u, v) \ge \theta_v$</div></article>
+
+<article class="fc"><div class="fc-name">ICM activation</div>
+<div class="fc-when">Each newly active $u$ tries <strong>once</strong> per inactive neighbour $v$ with probability $p_{u,v}$.</div></article>
+
+<p class="no-print" style="margin-top:32px;text-align:center;color:#888;font-size:12.5px">
+Source: <code>data mining/revision/00-overview-and-formulas.md</code> &nbsp;·&nbsp; <a href="summary.html">Back to concept cards</a>
+</p>
+
+</div>
+</body>
+</html>

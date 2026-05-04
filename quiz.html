@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMP 7650 Data Mining — MC Quiz</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f0f2f5;color:#1a1a2e;line-height:1.6}
+.nav{background:#16213e;color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:8px}
+.nav a{color:#e94560;text-decoration:none;font-weight:600;margin-left:14px}
+.nav a:hover{text-decoration:underline}
+.container{max-width:820px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.07);padding:28px 32px;margin-bottom:20px}
+h1{font-size:26px;color:#16213e;margin-bottom:4px}
+.subtitle{color:#666;font-size:14px;margin-bottom:20px}
+.btn{display:inline-block;padding:11px 22px;border:none;border-radius:6px;font-size:14.5px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-primary{background:#e94560;color:#fff}
+.btn-primary:hover{background:#c73550}
+.btn-secondary{background:#0f3460;color:#fff}
+.btn-secondary:hover{background:#0a2540}
+.btn-outline{background:transparent;border:2px solid #0f3460;color:#0f3460}
+.btn-outline:hover{background:#0f3460;color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.score-bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.score-badge{font-size:22px;font-weight:700;color:#0f3460}
+.score-detail{font-size:14px;color:#555}
+.progress-wrap{width:100%;background:#e8e8ec;border-radius:8px;height:8px;margin:12px 0}
+.progress-fill{height:100%;border-radius:8px;transition:width .4s;background:linear-gradient(90deg,#e94560,#0f3460)}
+.q-card{background:#fff;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.06);padding:22px 26px;margin-bottom:16px;border-left:4px solid #0f3460}
+.q-card.correct{border-left-color:#27ae60}
+.q-card.incorrect{border-left-color:#e94560}
+.q-num{font-size:12px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.q-text{font-size:15px;font-weight:600;color:#16213e;margin-bottom:14px}
+.q-tag{display:inline-block;background:#f0f2f5;color:#555;font-size:11px;padding:2px 8px;border-radius:4px;margin-bottom:10px;margin-right:6px}
+.q-tag.block{background:#0f3460;color:#fff;font-weight:700}
+.options{display:flex;flex-direction:column;gap:8px}
+.option{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:6px;border:2px solid #e8e8ec;cursor:pointer;transition:all .15s;font-size:14px}
+.option:hover{border-color:#0f3460;background:#f8f9ff}
+.option.selected{border-color:#0f3460;background:#edf2ff}
+.option.correct-answer{border-color:#27ae60;background:#eafaf1}
+.option.wrong-answer{border-color:#e94560;background:#fdf2f2}
+.option input{margin-top:3px;flex-shrink:0}
+.option label{cursor:pointer}
+.option.disabled{cursor:default;pointer-events:none}
+.explanation{margin-top:14px;padding:14px 18px;border-radius:6px;font-size:13.5px;line-height:1.65;display:none}
+.explanation.show{display:block}
+.explanation.correct-bg{background:#eafaf1;border:1px solid #b5e8c3;color:#1e6f3d}
+.explanation.incorrect-bg{background:#fdf2f2;border:1px solid #f5c6c6;color:#8b2020}
+.expl-title{font-weight:700;display:block;margin-bottom:6px}
+.start-screen{text-align:center;padding:42px 24px}
+.start-screen h2{font-size:22px;margin-bottom:8px}
+.start-screen p{color:#666;margin-bottom:18px}
+.stats{display:flex;gap:24px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-val{font-size:28px;font-weight:700;color:#0f3460}
+.stat-label{font-size:12px;color:#888;text-transform:uppercase}
+.hidden{display:none!important}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.result-icon{font-size:48px;margin-bottom:12px}
+.cluster-pick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px}
+.chip{padding:6px 12px;border:1.5px solid #0f3460;background:#fff;color:#0f3460;border-radius:18px;cursor:pointer;font-size:12.5px;font-weight:600}
+.chip.active{background:#0f3460;color:#fff}
+@media(max-width:600px){.card{padding:18px 16px}.q-card{padding:16px 14px}.container{padding:0 8px}}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <span>COMP 7650 — MC Quiz</span>
+  <span>
+    <a href="summary.html">Concept cards</a>
+    <a href="formulas.html">Formulas</a>
+    <a href="flashcards.html">Flashcards</a>
+  </span>
+</div>
+
+<div class="container">
+  <!-- Start Screen -->
+  <div id="startScreen" class="card start-screen">
+    <h2>Multiple Choice Quiz</h2>
+    <p>Practice on Data, Classification, Association, Clustering, Outliers, Graph mining.<br>
+       Pool of <span id="poolSize"></span> questions; option order is shuffled each run.</p>
+
+    <div class="cluster-pick" id="clusterPick">
+      <button class="chip active" data-c="ALL">All blocks</button>
+      <button class="chip" data-c="A">A · Data</button>
+      <button class="chip" data-c="B">B · Classification</button>
+      <button class="chip" data-c="C">C · Association</button>
+      <button class="chip" data-c="D">D · Clustering</button>
+      <button class="chip" data-c="E">E · Outliers</button>
+      <button class="chip" data-c="F">F · Graph</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="generateQuiz(10)">Start 10-question quiz</button>
+      <button class="btn btn-secondary" onclick="generateQuiz('ALL')">Take all questions</button>
+    </div>
+
+    <div class="stats" id="lifetimeStats" style="margin-top:24px"></div>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div id="quizScreen" class="hidden">
+    <div class="card">
+      <div class="score-bar">
+        <span class="score-badge" id="progressText">Question 1 / 10</span>
+        <span class="score-detail" id="topicSpan"></span>
+      </div>
+      <div class="progress-wrap"><div class="progress-fill" id="progressBar" style="width:0%"></div></div>
+    </div>
+    <div id="questionsContainer"></div>
+    <div class="actions">
+      <button class="btn btn-outline" onclick="abortQuiz()">Cancel</button>
+      <button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()" disabled>Submit Answers</button>
+    </div>
+  </div>
+
+  <!-- Results Screen -->
+  <div id="resultsScreen" class="hidden">
+    <div class="card" style="text-align:center">
+      <div class="result-icon" id="resultIcon"></div>
+      <div class="score-badge" id="scoreText"></div>
+      <p class="score-detail" id="scoreDetail" style="margin:8px 0 16px"></p>
+      <div class="progress-wrap"><div class="progress-fill" id="scoreBar"></div></div>
+      <div class="actions" style="margin-top:20px">
+        <button class="btn btn-primary" onclick="generateQuiz(lastSize)">New quiz (same size)</button>
+        <button class="btn btn-outline" onclick="abortQuiz()">Back to start</button>
+      </div>
+    </div>
+    <div id="reviewContainer"></div>
+  </div>
+</div>
+
+<script src="quiz-questions.js"></script>
+<script>
+let currentQuiz = [];   // shuffled, with shuffled options + answer index re-mapped
+let userAnswers = {};
+let quizSubmitted = false;
+let totalQuizzes = 0, totalCorrect = 0, totalAnswered = 0;
+let activeCluster = "ALL";
+let lastSize = 10;
+
+document.getElementById('poolSize').textContent = QUIZ_QUESTIONS.length;
+
+try {
+  const saved = JSON.parse(localStorage.getItem('dm_quiz_stats'));
+  if (saved) { totalQuizzes = saved.tq||0; totalCorrect = saved.tc||0; totalAnswered = saved.ta||0; }
+} catch(e) {}
+function saveStats(){ localStorage.setItem('dm_quiz_stats', JSON.stringify({tq:totalQuizzes,tc:totalCorrect,ta:totalAnswered})); }
+
+document.querySelectorAll('#clusterPick .chip').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#clusterPick .chip').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    activeCluster = b.dataset.c;
+  });
+});
+
+function showScreen(id){
+  ['startScreen','quizScreen','resultsScreen'].forEach(s=>{
+    document.getElementById(s).classList.toggle('hidden', s!==id);
+  });
+}
+
+function updateLifetimeStats(){
+  const el = document.getElementById('lifetimeStats');
+  if (totalQuizzes === 0){ el.innerHTML=''; return; }
+  const pct = totalAnswered>0 ? Math.round(totalCorrect/totalAnswered*100) : 0;
+  el.innerHTML = `
+    <div class="stat"><div class="stat-val">${totalQuizzes}</div><div class="stat-label">Quizzes Taken</div></div>
+    <div class="stat"><div class="stat-val">${pct}%</div><div class="stat-label">Overall Accuracy</div></div>
+    <div class="stat"><div class="stat-val">${totalCorrect}/${totalAnswered}</div><div class="stat-label">Correct Answers</div></div>
+  `;
+}
+updateLifetimeStats();
+
+function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function prepareQuestion(q){
+  // shuffle options and remap answer index
+  const indices = shuffle(q.options.map((_,i)=>i));
+  const newOptions = indices.map(i=>q.options[i]);
+  const newAnswer = indices.indexOf(q.answer);
+  return { ...q, options:newOptions, answer:newAnswer };
+}
+
+function generateQuiz(sizeArg){
+  const pool = (activeCluster==="ALL") ? QUIZ_QUESTIONS : QUIZ_QUESTIONS.filter(q=>q.block===activeCluster);
+  if (pool.length===0){ alert('No questions for this block.'); return; }
+  const size = (sizeArg==='ALL') ? pool.length : Math.min(sizeArg, pool.length);
+  lastSize = sizeArg;
+  const shuffled = shuffle(pool).slice(0, size);
+  currentQuiz = shuffled.map(prepareQuestion);
+  userAnswers = {}; quizSubmitted = false;
+  document.getElementById('reviewContainer').innerHTML = '';
+  renderQuiz();
+  showScreen('quizScreen');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderQuiz(){
+  const c = document.getElementById('questionsContainer');
+  c.innerHTML='';
+  document.getElementById('submitBtn').disabled = true;
+  currentQuiz.forEach((q,idx)=>{
+    const div = document.createElement('div');
+    div.className='q-card'; div.id=`qcard-${idx}`;
+    div.innerHTML = `
+      <div class="q-num">Question ${idx+1} of ${currentQuiz.length} · ${q.id}</div>
+      <span class="q-tag block">Block ${q.block}</span><span class="q-tag">${q.topic}</span>
+      <div class="q-text">${q.q}</div>
+      <div class="options">
+        ${q.options.map((opt,oi)=>`
+          <div class="option" onclick="selectOption(${idx},${oi})" id="opt-${idx}-${oi}">
+            <input type="radio" name="q${idx}" id="r-${idx}-${oi}" value="${oi}">
+            <label for="r-${idx}-${oi}"><strong>${String.fromCharCode(65+oi)}.</strong> ${opt}</label>
+          </div>
+        `).join('')}
+      </div>
+      <div class="explanation" id="expl-${idx}">
+        <span class="expl-title" id="expl-title-${idx}"></span>
+        <span id="expl-text-${idx}"></span>
+      </div>`;
+    c.appendChild(div);
+  });
+  updateProgress();
+}
+
+function selectOption(qIdx, optIdx){
+  if (quizSubmitted) return;
+  userAnswers[qIdx]=optIdx;
+  currentQuiz[qIdx].options.forEach((_,oi)=>{
+    document.getElementById(`opt-${qIdx}-${oi}`).classList.toggle('selected', oi===optIdx);
+    document.getElementById(`r-${qIdx}-${oi}`).checked = (oi===optIdx);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const n = Object.keys(userAnswers).length;
+  const tot = currentQuiz.length;
+  document.getElementById('progressText').textContent = `${n} of ${tot} answered`;
+  document.getElementById('progressBar').style.width = `${tot ? n/tot*100 : 0}%`;
+  document.getElementById('submitBtn').disabled = (n < tot);
+}
+
+function submitQuiz(){
+  if (Object.keys(userAnswers).length < currentQuiz.length) return;
+  quizSubmitted = true;
+  let correct = 0;
+  currentQuiz.forEach((q,idx)=>{
+    const u = userAnswers[idx];
+    const ok = (u === q.answer);
+    if (ok) correct++;
+    const card = document.getElementById(`qcard-${idx}`);
+    card.classList.add(ok?'correct':'incorrect');
+    q.options.forEach((_,oi)=>{
+      const el = document.getElementById(`opt-${idx}-${oi}`);
+      el.classList.add('disabled');
+      if (oi === q.answer) el.classList.add('correct-answer');
+      if (oi === u && !ok) el.classList.add('wrong-answer');
+    });
+    const expl = document.getElementById(`expl-${idx}`);
+    expl.classList.add('show', ok?'correct-bg':'incorrect-bg');
+    document.getElementById(`expl-title-${idx}`).textContent = ok
+      ? '✓ Correct!'
+      : `✗ Incorrect — Answer: ${String.fromCharCode(65+q.answer)}. ${q.options[q.answer]}`;
+    document.getElementById(`expl-text-${idx}`).textContent = q.explanation;
+  });
+
+  totalQuizzes++; totalCorrect+=correct; totalAnswered+=currentQuiz.length; saveStats(); updateLifetimeStats();
+
+  const pct = Math.round(correct/currentQuiz.length*100);
+  document.getElementById('resultIcon').textContent = pct>=80?'🎉':pct>=50?'👍':'📚';
+  document.getElementById('scoreText').textContent = `${correct} / ${currentQuiz.length} (${pct}%)`;
+  document.getElementById('scoreDetail').textContent =
+    pct>=90?'Excellent — exam-ready on this material.' :
+    pct>=70?'Good. Review the explanations for the missed ones.' :
+    pct>=50?'Fair. Revisit the concept cards / formulas for missed topics.' :
+    'Keep studying — work through the summary and try again.';
+  document.getElementById('scoreBar').style.width = `${pct}%`;
+  document.getElementById('scoreBar').style.background = pct>=70?'#27ae60':pct>=50?'#f39c12':'#e94560';
+
+  // Move questions into review container so results screen shows them
+  const review = document.getElementById('reviewContainer');
+  review.innerHTML = '';
+  const qc = document.getElementById('questionsContainer');
+  while (qc.firstChild) review.appendChild(qc.firstChild);
+
+  showScreen('resultsScreen');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function abortQuiz(){
+  currentQuiz=[]; userAnswers={}; quizSubmitted=false;
+  document.getElementById('questionsContainer').innerHTML='';
+  document.getElementById('reviewContainer').innerHTML='';
+  showScreen('startScreen');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
