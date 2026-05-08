@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMP 7650 — Mock Exam (Interactive)</title>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(','\\)'],['$','$']], displayMath: [['\\[','\\]'],['$$','$$']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;color:#1a1a2e;background:#f0f2f5}
+.container{max-width:960px;margin:0 auto;background:#fff;padding:32px 48px;box-shadow:0 2px 24px rgba(0,0,0,.08)}
+h1{text-align:center;font-size:26px;color:#16213e;margin-bottom:6px}
+.subtitle{text-align:center;color:#555;margin-bottom:24px;font-size:13.5px}
+h2{font-size:19px;color:#0f3460;border-bottom:3px solid #e94560;padding-bottom:6px;margin:30px 0 12px}
+h3{font-size:15.5px;color:#16213e;margin:14px 0 6px}
+p,li,td,th{font-size:14px}
+ul,ol{margin:6px 0 8px 22px}
+li{margin-bottom:3px}
+code{background:#f4f4f8;padding:1px 5px;border-radius:3px;font-size:13px}
+pre{background:#0f3460;color:#e6e9f7;padding:12px 14px;border-radius:6px;overflow-x:auto;font-size:13px;margin:8px 0}
+table{border-collapse:collapse;margin:8px 0;font-size:13.5px}
+th,td{border:1px solid #d0d3dd;padding:5px 9px;text-align:left}
+th{background:#f4f6fb;color:#0f3460}
+.nav-bar{position:sticky;top:0;z-index:100;background:#16213e;color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.nav-bar a{color:#e94560;text-decoration:none;font-weight:600;margin-left:14px}
+.nav-bar a:hover{text-decoration:underline}
+.howto{background:#fff8e6;border:1px solid #f5d985;border-radius:8px;padding:14px 22px;margin-bottom:22px;font-size:13.5px}
+.howto h3{margin:0 0 6px}
+.toc{background:#f4f6fb;padding:14px 22px;border-radius:8px;margin-bottom:24px;font-size:13.5px}
+.toc strong{display:block;color:#0f3460;margin-bottom:4px}
+.toc a{color:#0f3460;text-decoration:none;margin-right:14px;display:inline-block;margin-bottom:3px}
+.toc a:hover{text-decoration:underline}
+.controls{margin:12px 0 18px;display:flex;gap:10px;flex-wrap:wrap}
+.controls button{background:#0f3460;color:#fff;border:0;border-radius:6px;padding:8px 16px;font-size:13.5px;cursor:pointer}
+.controls button:hover{background:#16213e}
+.controls button.alt{background:#e94560}
+.controls button.alt:hover{background:#c73650}
+.q{border:1px solid #e3e6ef;border-left:4px solid #0f3460;border-radius:6px;padding:14px 18px;margin:14px 0;background:#fcfcff}
+.q .marks{float:right;background:#0f3460;color:#fff;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:600}
+.q h2{margin-top:0;border-bottom:0;padding-bottom:0;font-size:17px}
+.q .body{margin-top:6px}
+details.solution{margin-top:12px;border:1px solid #d0d3dd;border-radius:6px;background:#f8fff8}
+details.solution summary{cursor:pointer;padding:8px 14px;background:#27ae60;color:#fff;font-weight:600;border-radius:5px;list-style:none;font-size:14px}
+details.solution summary::-webkit-details-marker{display:none}
+details.solution summary::before{content:'▶ ';display:inline-block;transition:transform .15s}
+details.solution[open] summary::before{transform:rotate(90deg)}
+details.solution[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+details.solution .ans{padding:12px 18px;background:#f8fff8}
+.note{background:#eef7ee;border-left:3px solid #27ae60;padding:6px 12px;margin:6px 0;font-size:13.5px}
+@media(max-width:640px){.container{padding:18px 14px}}
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+  <span>Mock Exam · COMP 7650</span>
+  <span>
+    <a href="summary.html">Summary</a>
+    <a href="formulas.html">Formulas</a>
+    <a href="flashcards.html">Flashcards</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="index.html">Home</a>
+  </span>
+</div>
+
+<div class="container">
+
+<h1>COMP 7650 — Mock Exam</h1>
+<p class="subtitle">3 hours · closed book · calculator allowed · 116 marks (scaled to 100) · modelled on Assignments 1–3 + released Quiz</p>
+
+<div class="howto">
+  <h3>How to practise</h3>
+  <ul>
+    <li>Read each question, work it out <strong>on paper first</strong>, then click <em>Show solution</em>.</li>
+    <li>Use the global buttons below to reveal/hide every solution at once.</li>
+    <li>Style note: each question mirrors the format of `Assignment-1.pdf`, `Assignment 2.pdf`, `Assignment 3 2026.pdf`, `Quiz with Sample Answers`.</li>
+  </ul>
+</div>
+
+<div class="controls">
+  <button onclick="document.querySelectorAll('details.solution').forEach(d=>d.open=true)">Show all solutions</button>
+  <button class="alt" onclick="document.querySelectorAll('details.solution').forEach(d=>d.open=false)">Hide all solutions</button>
+</div>
+
+<div class="toc">
+  <strong>Questions</strong>
+  <a href="#q1">Q1 · Distance &amp; similarity</a>
+  <a href="#q2">Q2 · CART decision tree</a>
+  <a href="#q3">Q3 · Naïve Bayes &amp; metrics</a>
+  <a href="#q4">Q4 · Apriori &amp; FP-tree</a>
+  <a href="#q5">Q5 · K-means &amp; hierarchical</a>
+  <a href="#q6">Q6 · DBSCAN</a>
+  <a href="#q7">Q7 · LOF</a>
+  <a href="#q8">Q8 · Graph mining</a>
+</div>
+
+<!-- ============================ Q1 ============================ -->
+<section class="q" id="q1">
+  <span class="marks">12 marks</span>
+  <h2>Q1 · Data, distance and similarity</h2>
+  <div class="body">
+    <p>The four customers below are each described by spending in three categories (HK\$ thousand):</p>
+    <table>
+      <tr><th>Customer</th><th>Grocery</th><th>Dining</th><th>Travel</th></tr>
+      <tr><td>C1</td><td>2</td><td>4</td><td>8</td></tr>
+      <tr><td>C2</td><td>4</td><td>2</td><td>6</td></tr>
+      <tr><td>C3</td><td>6</td><td>6</td><td>2</td></tr>
+      <tr><td>C4</td><td>3</td><td>3</td><td>9</td></tr>
+    </table>
+    <p>(a) Compute the <strong>Manhattan</strong> ($r=1$), <strong>Euclidean</strong> ($r=2$) and <strong>Chebyshev</strong> ($r\to\infty$) distance between every pair. Present three 4×4 symmetric tables. <em>(6 marks)</em></p>
+    <p>(b) Apply <strong>z-score normalization</strong> column-wise using the sample mean and <strong>population</strong> standard deviation (divide by $n$). Report the normalized matrix. <em>(3 marks)</em></p>
+    <p>(c) Compute the <strong>cosine similarity</strong> between C1 and C4 with the raw vectors, then again with the z-scored vectors, and explain in one sentence why cosine is not invariant under z-score. <em>(3 marks)</em></p>
+  </div>
+
+  <details class="solution"><summary>Show solution</summary><div class="ans">
+    <p><strong>(a)</strong> Coordinate diffs:</p>
+    <table>
+      <tr><th>pair</th><th>$\Delta x$</th><th>$\Delta y$</th><th>$\Delta z$</th></tr>
+      <tr><td>C1–C2</td><td>2</td><td>2</td><td>2</td></tr>
+      <tr><td>C1–C3</td><td>4</td><td>2</td><td>6</td></tr>
+      <tr><td>C1–C4</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>C2–C3</td><td>2</td><td>4</td><td>4</td></tr>
+      <tr><td>C2–C4</td><td>1</td><td>1</td><td>3</td></tr>
+      <tr><td>C3–C4</td><td>3</td><td>3</td><td>7</td></tr>
+    </table>
+    <p><strong>Manhattan</strong></p>
+    <table>
+      <tr><th></th><th>C1</th><th>C2</th><th>C3</th><th>C4</th></tr>
+      <tr><th>C1</th><td>0</td><td>6</td><td>12</td><td>3</td></tr>
+      <tr><th>C2</th><td>6</td><td>0</td><td>10</td><td>5</td></tr>
+      <tr><th>C3</th><td>12</td><td>10</td><td>0</td><td>13</td></tr>
+      <tr><th>C4</th><td>3</td><td>5</td><td>13</td><td>0</td></tr>
+    </table>
+    <p><strong>Euclidean</strong></p>
+    <table>
+      <tr><th></th><th>C1</th><th>C2</th><th>C3</th><th>C4</th></tr>
+      <tr><th>C1</th><td>0</td><td>3.4641</td><td>7.4833</td><td>1.7321</td></tr>
+      <tr><th>C2</th><td>3.4641</td><td>0</td><td>6.0000</td><td>3.3166</td></tr>
+      <tr><th>C3</th><td>7.4833</td><td>6.0000</td><td>0</td><td>8.1854</td></tr>
+      <tr><th>C4</th><td>1.7321</td><td>3.3166</td><td>8.1854</td><td>0</td></tr>
+    </table>
+    <p><strong>Chebyshev</strong></p>
+    <table>
+      <tr><th></th><th>C1</th><th>C2</th><th>C3</th><th>C4</th></tr>
+      <tr><th>C1</th><td>0</td><td>2</td><td>6</td><td>1</td></tr>
+      <tr><th>C2</th><td>2</td><td>0</td><td>4</td><td>3</td></tr>
+      <tr><th>C3</th><td>6</td><td>4</td><td>0</td><td>7</td></tr>
+      <tr><th>C4</th><td>1</td><td>3</td><td>7</td><td>0</td></tr>
+    </table>
+
+    <p><strong>(b)</strong> Means $\bar G=\bar D=3.75,\ \bar T=6.25$. Population variances: Grocery 2.1875 → $\sigma=1.4790$; Dining 2.1875 → $\sigma=1.4790$; Travel 7.1875 → $\sigma=2.6810$.</p>
+    <table>
+      <tr><th></th><th>Grocery</th><th>Dining</th><th>Travel</th></tr>
+      <tr><th>C1</th><td>−1.1832</td><td>0.1690</td><td>0.6527</td></tr>
+      <tr><th>C2</th><td>0.1690</td><td>−1.1832</td><td>−0.0933</td></tr>
+      <tr><th>C3</th><td>1.5213</td><td>1.5213</td><td>−1.5852</td></tr>
+      <tr><th>C4</th><td>−0.5071</td><td>−0.5071</td><td>1.0257</td></tr>
+    </table>
+
+    <p><strong>(c)</strong> Raw: $\cos = \dfrac{2\cdot3+4\cdot3+8\cdot9}{\sqrt{84}\sqrt{99}} = \dfrac{90}{91.1812}=0.9871$.</p>
+    <p>z-scored: dot $=1.1838$, $|C1|=1.3618$, $|C4|=1.2516$ → $\cos = 0.6946$.</p>
+    <p class="note">Cosine measures the angle from the <strong>origin</strong>; z-score subtracts each feature mean (a translation) which moves the vectors but doesn't rotate them, so the angle to the origin changes. Cosine of mean-centred vectors actually equals Pearson correlation.</p>
+  </div></details>
+</section>
+
+<!-- ============================ Q2 ============================ -->
+<section class="q" id="q2">
+  <span class="marks">22 marks</span>
+  <h2>Q2 · Decision tree with CART</h2>
+  <div class="body">
+    <p>10 records to predict whether a job applicant should receive an Interview offer (Y/N).</p>
+    <table>
+      <tr><th>ID</th><th>Education</th><th>Experience</th><th>Referral</th><th>Interview</th></tr>
+      <tr><td>1</td><td>Master</td><td>Junior</td><td>Yes</td><td>Y</td></tr>
+      <tr><td>2</td><td>Bachelor</td><td>Junior</td><td>No</td><td>N</td></tr>
+      <tr><td>3</td><td>PhD</td><td>Senior</td><td>Yes</td><td>Y</td></tr>
+      <tr><td>4</td><td>Bachelor</td><td>Senior</td><td>Yes</td><td>Y</td></tr>
+      <tr><td>5</td><td>Master</td><td>Junior</td><td>No</td><td>N</td></tr>
+      <tr><td>6</td><td>Bachelor</td><td>Junior</td><td>Yes</td><td>Y</td></tr>
+      <tr><td>7</td><td>PhD</td><td>Junior</td><td>No</td><td>Y</td></tr>
+      <tr><td>8</td><td>Master</td><td>Senior</td><td>No</td><td>Y</td></tr>
+      <tr><td>9</td><td>Bachelor</td><td>Senior</td><td>No</td><td>N</td></tr>
+      <tr><td>10</td><td>Master</td><td>Junior</td><td>Yes</td><td>Y</td></tr>
+    </table>
+    <p>(a) Compute the root Gini index $\text{Gini}(D)$. <em>(2)</em></p>
+    <p>(b) For CART (binary splits), evaluate every binary partition on Education (3 binary splits), Experience (Junior vs Senior), and Referral (Yes vs No). For each: weighted child Gini and gain. <em>(10)</em></p>
+    <p>(c) Build the final tree by recursive splitting until each leaf is pure or no useful split remains. <em>(8)</em></p>
+    <p>(d) Classify (Master, Senior, No). <em>(2)</em></p>
+  </div>
+
+  <details class="solution"><summary>Show solution</summary><div class="ans">
+    <p><strong>(a)</strong> 7Y/3N → Gini $=1-(0.7)^2-(0.3)^2=\mathbf{0.42}$.</p>
+    <p><strong>(b)</strong> Education sub-counts: Bachelor 2Y/2N(4), Master 3Y/1N(4), PhD 2Y/0N(2).</p>
+    <table>
+      <tr><th>Split</th><th>Left Gini</th><th>Right Gini</th><th>Weighted</th><th>Gain</th></tr>
+      <tr><td>Bachelor ↔ {M,P}</td><td>0.5</td><td>0.2778</td><td>0.3667</td><td>0.0533</td></tr>
+      <tr><td>Master ↔ {B,P}</td><td>0.375</td><td>0.4444</td><td>0.4167</td><td>0.0033</td></tr>
+      <tr><td>PhD ↔ {B,M}</td><td>0</td><td>0.4688</td><td>0.3750</td><td>0.0450</td></tr>
+      <tr><td>Experience: J ↔ S</td><td>0.4444</td><td>0.375</td><td>0.4167</td><td>0.0033</td></tr>
+      <tr><td><strong>Referral: Yes ↔ No</strong></td><td>0</td><td>0.48</td><td>0.2400</td><td><strong>0.1800 ✔</strong></td></tr>
+    </table>
+    <p><strong>(c)</strong> Root = Referral. Yes branch {1,3,4,6,10} all Y → leaf <strong>Y</strong>. No branch {2,5,7,8,9} (2Y/3N, Gini=0.48) → best split Education Bachelor↔{M,P} (gain 0.2133). Bachelor {2,9}→N. {M,P} subset {5,7,8} (2Y/1N) → split Experience: Senior {8}→Y, Junior {5,7} (1Y/1N) → split Education: Master(5)→N, PhD(7)→Y.</p>
+<pre>Referral?
+├── Yes → Y
+└── No → Education?
+        ├── Bachelor → N
+        └── {Master, PhD} → Experience?
+                ├── Senior → Y
+                └── Junior → Education?
+                        ├── Master → N
+                        └── PhD   → Y</pre>
+    <p><strong>(d)</strong> Referral=No → {M,P} → Senior → <strong>Y</strong>.</p>
+  </div></details>
+</section>
+
+<!-- ============================ Q3 ============================ -->
+<section class="q" id="q3">
+  <span class="marks">16 marks</span>
+  <h2>Q3 · Naïve Bayes &amp; evaluation</h2>
+  <div class="body">
+    <p>Use the same 10 records.</p>
+    <p>(a) With Laplace (add-1) smoothing, estimate $P(\text{Master}\mid Y), P(\text{Senior}\mid Y), P(\text{No}\mid Y)$ and the same conditioned on N. State priors. <em>(6)</em></p>
+    <p>(b) Predict (Master, Senior, No). <em>(4)</em></p>
+    <p>(c) For test confusion matrix below, compute accuracy, precision, recall, F1 (positive=Y), then total cost with $C(\text{FP})=1$, $C(\text{FN})=5$. <em>(6)</em></p>
+    <table>
+      <tr><th></th><th>Pred Y</th><th>Pred N</th></tr>
+      <tr><th>Actual Y</th><td>90</td><td>30</td></tr>
+      <tr><th>Actual N</th><td>20</td><td>60</td></tr>
+    </table>
+  </div>
+
+  <details class="solution"><summary>Show solution</summary><div class="ans">
+    <p><strong>(a)</strong> $n_Y=7,\ n_N=3$. Education has 3 values (denominator $n+3$); Experience and Referral have 2 ($n+2$). Priors $P(Y)=0.7,\ P(N)=0.3$.</p>
+    <table>
+      <tr><th></th><th>$P(\cdot\mid Y)$</th><th>$P(\cdot\mid N)$</th></tr>
+      <tr><td>Education=Master</td><td>$4/10=0.4000$</td><td>$2/6=0.3333$</td></tr>
+      <tr><td>Experience=Senior</td><td>$4/9=0.4444$</td><td>$2/5=0.4000$</td></tr>
+      <tr><td>Referral=No</td><td>$3/9=0.3333$</td><td>$4/5=0.8000$</td></tr>
+    </table>
+    <p><strong>(b)</strong> $0.7·0.4·0.4444·0.3333=0.04148$ vs $0.3·0.3333·0.4·0.8=0.03200$. Ratio 1.296 → predict <strong>Y</strong>.</p>
+    <p><strong>(c)</strong> Accuracy $=150/200=\mathbf{0.7500}$. Precision $=90/110=\mathbf{0.8182}$. Recall $=90/120=\mathbf{0.7500}$. F1 $=2(0.8182)(0.75)/(1.5682)=\mathbf{0.7826}$. Cost $=20·1+30·5=\mathbf{170}$.</p>
+  </div></details>
+</section>
+
+<!-- ============================ Q4 ============================ -->
+<section class="q" id="q4">
+  <span class="marks">20 marks</span>
+  <h2>Q4 · Apriori &amp; FP-growth</h2>
+  <div class="body">
+    <p>8 transactions over items a–f; minsup=3 (count), minconf=0.7.</p>
+    <table>
+      <tr><th>TID</th><th>Items</th></tr>
+      <tr><td>T1</td><td>a, b, c, e</td></tr>
+      <tr><td>T2</td><td>a, b, d</td></tr>
+      <tr><td>T3</td><td>a, c, e, f</td></tr>
+      <tr><td>T4</td><td>b, c, e</td></tr>
+      <tr><td>T5</td><td>a, b, c, e</td></tr>
+      <tr><td>T6</td><td>b, d, f</td></tr>
+      <tr><td>T7</td><td>a, b, c</td></tr>
+      <tr><td>T8</td><td>b, c, e, f</td></tr>
+    </table>
+    <p>(a) Run Apriori; show $C_1\to L_1\to C_2\to L_2\to C_3\to L_3$. <em>(10)</em></p>
+    <p>(b) List closed and maximal frequent itemsets. <em>(4)</em></p>
+    <p>(c) For the largest-support 3-itemset, list every $X\to Y$ rule with support, confidence, lift; mark strong/interesting. <em>(4)</em></p>
+    <p>(d) Build the FP-tree (order: b > c > a > e > f), then write the conditional pattern base of e. <em>(2)</em></p>
+  </div>
+
+  <details class="solution"><summary>Show solution</summary><div class="ans">
+    <p><strong>(a)</strong> Counts: $a:5, b:7, c:6, d:2, e:5, f:3$ → $L_1=\{a,b,c,e,f\}$ (drop $d$).</p>
+    <p>$C_2$ counts (10 pairs):</p>
+    <table>
+      <tr><th>pair</th><th>cnt</th><th>pair</th><th>cnt</th></tr>
+      <tr><td>ab</td><td>4</td><td>bc</td><td>5</td></tr>
+      <tr><td>ac</td><td>4</td><td>be</td><td>4</td></tr>
+      <tr><td>ae</td><td>3</td><td>bf</td><td>2</td></tr>
+      <tr><td>af</td><td>1</td><td>ce</td><td>5</td></tr>
+      <tr><td></td><td></td><td>cf</td><td>2</td></tr>
+      <tr><td></td><td></td><td>ef</td><td>2</td></tr>
+    </table>
+    <p>$L_2=\{ab:4,ac:4,ae:3,bc:5,be:4,ce:5\}$.</p>
+    <p>$C_3$ via Apriori-join+prune: $\{abc, abe, ace, bce\}$. Counts $abc:3, abe:2, ace:3, bce:4$.</p>
+    <p>$L_3=\{abc:3, ace:3, bce:4\}$. $L_4=\varnothing$.</p>
+    <p><strong>(b)</strong> Closed (11): $\{a,b,c,f,ab,ac,bc,ce,abc,ace,bce\}$. Maximal (4): $\{f,abc,ace,bce\}$.</p>
+    <p><strong>(c)</strong> Largest 3-itemset $\{b,c,e\}$, support $4/8=0.5$.</p>
+    <table>
+      <tr><th>Rule</th><th>Conf</th><th>Lift</th><th>Strong?</th><th>Interesting?</th></tr>
+      <tr><td>b→ce</td><td>0.5714</td><td>0.9143</td><td>✗</td><td>✗</td></tr>
+      <tr><td>c→be</td><td>0.6667</td><td>1.3333</td><td>✗</td><td>✔</td></tr>
+      <tr><td>e→bc</td><td>0.8000</td><td>1.2800</td><td>✔</td><td>✔</td></tr>
+      <tr><td>bc→e</td><td>0.8000</td><td>1.2800</td><td>✔</td><td>✔</td></tr>
+      <tr><td>be→c</td><td>1.0000</td><td>1.3333</td><td>✔</td><td>✔</td></tr>
+      <tr><td>ce→b</td><td>0.8000</td><td>0.9143</td><td>✔</td><td>✗</td></tr>
+    </table>
+    <p><strong>(d)</strong> Reordered transactions then tree:</p>
+<pre>root
+├── b:7
+│   ├── c:5
+│   │   ├── a:3
+│   │   │   └── e:2
+│   │   └── e:2
+│   │       └── f:1
+│   ├── a:1
+│   └── f:1
+└── c:1
+    └── a:1
+        └── e:1
+            └── f:1</pre>
+    <p>Conditional pattern base of $e$: $\{(b,c,a):2,\ (b,c):2,\ (c,a):1\}$.</p>
+  </div></details>
+</section>
+
+<!-- ============================ Q5 ============================ -->
+<section class="q" id="q5">
+  <span class="marks">16 marks</span>
+  <h2>Q5 · Clustering: K-means &amp; hierarchical</h2>
+  <div class="body">
+    <p>1-D points: $\{2,4,5,8,12,14,22,28\}$.</p>
+    <p>(a) K-means $K=2$ from $m_1=4, m_2=14$; show iterations and final SSE. <em>(6)</em></p>
+    <p>(b) Repeat from $m_1=6, m_2=20$; compare SSE. <em>(3)</em></p>
+    <p>(c) Build single-link (MIN) dendrogram with $L_1$ distance — list merges. <em>(4)</em></p>
+    <p>(d) Cut at distance 3; how many clusters? Compare with K-means (a). <em>(3)</em></p>
+  </div>
+
+  <details class="solution"><summary>Show solution</summary><div class="ans">
+    <p><strong>(a)</strong> Iter 1: $C_1=\{2,4,5,8\}, C_2=\{12,14,22,28\}$, new $m_1=4.75, m_2=19$. Iter 2: unchanged. SSE $=7.5625+0.5625+0.0625+10.5625+49+25+9+81=\mathbf{182.75}$.</p>
+    <p><strong>(b)</strong> Iter 1: $C_1=\{2,4,5,8,12\}, C_2=\{14,22,28\}$, $m_1=6.2, m_2=21.333$. Iter 2: stable. SSE $=17.64+4.84+1.44+3.24+33.64+53.778+0.444+44.444=\mathbf{159.4711}$. Lower than (a) ⇒ K-means is sensitive to initial seed.</p>
+    <p><strong>(c)</strong> Single-link merges:</p>
+    <table>
+      <tr><th>step</th><th>merge</th><th>$d$</th></tr>
+      <tr><td>1</td><td>{4},{5}</td><td>1</td></tr>
+      <tr><td>2</td><td>{2},{4,5}</td><td>2</td></tr>
+      <tr><td>3</td><td>{12},{14}</td><td>2</td></tr>
+      <tr><td>4</td><td>{2,4,5},{8}</td><td>3</td></tr>
+      <tr><td>5</td><td>{2,4,5,8},{12,14}</td><td>4</td></tr>
+      <tr><td>6</td><td>{22},{28}</td><td>6</td></tr>
+      <tr><td>7</td><td>{2..14},{22,28}</td><td>8</td></tr>
+    </table>
+    <p><strong>(d)</strong> Keep only $d\le3$ → <strong>4 clusters</strong>: $\{2,4,5,8\},\{12,14\},\{22\},\{28\}$. K-means (a) keeps $\{22,28\}$ inside the right cluster; <strong>22 and 28</strong> are the unstable points.</p>
+  </div></details>
+</section>
+
+<!-- ============================ Q6 ============================ -->
+<section class="q" id="q6">
+  <span class="marks">8 marks</span>
+  <h2>Q6 · DBSCAN</h2>
+  <div class="body">
+    <p>Points: $A_1(2,10), A_2(2,5), A_3(8,4), A_4(5,8), A_5(7,5), A_6(6,4), A_7(1,2), A_8(4,9)$. Euclidean distance, $\text{Eps}=2$, $\text{MinPts}=3$.</p>
+    <p>(a) Identify core / border / noise; show neighbourhood sizes. <em>(5)</em></p>
+    <p>(b) List the resulting clusters. <em>(2)</em></p>
+    <p>(c) In one sentence, why does $A_1$ end up the way it does? <em>(1)</em></p>
+  </div>
+
+  <details class="solution"><summary>Show solution</summary><div class="ans">
+    <p><strong>(a)</strong> Pairs with $d\le2$: $A_3A_5\,(\sqrt2)$, $A_3A_6\,(2)$, $A_5A_6\,(\sqrt2)$, $A_4A_8\,(\sqrt2)$.</p>
+    <table>
+      <tr><th>pt</th><th>$N_\text{Eps}$</th><th>$|N|$</th><th>role</th></tr>
+      <tr><td>$A_1$</td><td>{$A_1$}</td><td>1</td><td>noise</td></tr>
+      <tr><td>$A_2$</td><td>{$A_2$}</td><td>1</td><td>noise</td></tr>
+      <tr><td>$A_3$</td><td>{$A_3,A_5,A_6$}</td><td>3</td><td><strong>core</strong></td></tr>
+      <tr><td>$A_4$</td><td>{$A_4,A_8$}</td><td>2</td><td>noise</td></tr>
+      <tr><td>$A_5$</td><td>{$A_5,A_3,A_6$}</td><td>3</td><td><strong>core</strong></td></tr>
+      <tr><td>$A_6$</td><td>{$A_6,A_3,A_5$}</td><td>3</td><td><strong>core</strong></td></tr>
+      <tr><td>$A_7$</td><td>{$A_7$}</td><td>1</td><td>noise</td></tr>
+      <tr><td>$A_8$</td><td>{$A_8,A_4$}</td><td>2</td><td>noise</td></tr>
+    </table>
+    <p><strong>(b)</strong> One cluster: $\{A_3,A_5,A_6\}$. No border points.</p>
+    <p><strong>(c)</strong> $A_1$'s nearest neighbour $A_8$ lies at $\sqrt5\approx2.236>2$, so $A_1$ has no Eps-neighbour and is unreachable from any core point.</p>
+  </div></details>
+</section>
+
+<!-- ============================ Q7 ============================ -->
+<section class="q" id="q7">
+  <span class="marks">8 marks</span>
+  <h2>Q7 · Local Outlier Factor (LOF)</h2>
+  <div class="body">
+    <p>Points $a(0,0), b(0,1), c(1,0), d(1,1), e(5,5)$. Euclidean, $k=2$.</p>
+    <p>(a) k-distance and $N_2$ for every point. <em>(2)</em></p>
+    <p>(b) reach_dist for $p=e$ to each $o\in N_2(e)$. <em>(2)</em></p>
+    <p>(c) lrd for $a$ and $e$. <em>(2)</em></p>
+    <p>(d) LOF$(e)$ — outlier? <em>(2)</em></p>
+  </div>
+
+  <details class="solution"><summary>Show solution</summary><div class="ans">
+    <p><strong>(a)</strong></p>
+    <table>
+      <tr><th>pt</th><th>$N_2$</th><th>k-dist</th></tr>
+      <tr><td>a</td><td>{b,c}</td><td>1</td></tr>
+      <tr><td>b</td><td>{a,d}</td><td>1</td></tr>
+      <tr><td>c</td><td>{a,d}</td><td>1</td></tr>
+      <tr><td>d</td><td>{b,c}</td><td>1</td></tr>
+      <tr><td>e</td><td>{d,b,c}</td><td>6.4031</td></tr>
+    </table>
+    <p><strong>(b)</strong> reach_dist$(e,d)=\max(1,5.6569)=5.6569$; reach_dist$(e,b)=$ reach_dist$(e,c)=6.4031$.</p>
+    <p><strong>(c)</strong> $\text{lrd}(a)=1/((1+1)/2)=\mathbf{1.0000}$. $\text{lrd}(e)=1/((5.6569+6.4031+6.4031)/3)=1/6.1544=\mathbf{0.1625}$.</p>
+    <p><strong>(d)</strong> Each of $b,c,d$ has lrd $=1$, so LOF$(e)=\dfrac{1+1+1}{3·0.1625}\approx\mathbf{6.154}$. Far above 1 ⇒ $e$ is a strong local outlier.</p>
+  </div></details>
+</section>
+
+<!-- ============================ Q8 ============================ -->
+<section class="q" id="q8">
+  <span class="marks">14 marks</span>
+  <h2>Q8 · Graph mining</h2>
+  <div class="body">
+    <p>Vertices $V=\{1..7\}$, edges $E=\{12,13,23,24,34,45,56,57,67\}$.</p>
+    <p>(a) Draw $G$, list degrees. <em>(2)</em></p>
+    <p>(b) Diameter (give one extremal shortest path). <em>(2)</em></p>
+    <p>(c) Local clustering coefficient of vertices 3 and 5. <em>(3)</em></p>
+    <p>(d) Closeness centrality of every vertex; most central node. <em>(4)</em></p>
+    <p>(e) Score (1,4) and (4,6) by Common Neighbours and Adamic–Adar; predict the more likely future edge. <em>(3)</em></p>
+  </div>
+
+  <details class="solution"><summary>Show solution</summary><div class="ans">
+    <p><strong>(a)</strong></p>
+<pre>   1
+  / \
+ 2---3
+  \ /
+   4
+   |
+   5
+  / \
+ 6---7</pre>
+    <p>Degrees: 1→2, 2→3, 3→3, 4→3, 5→3, 6→2, 7→2.</p>
+    <p><strong>(b)</strong> Diameter $=4$, e.g. $1\to2\to4\to5\to6$.</p>
+    <p><strong>(c)</strong> $C(3)$: neighbours $\{1,2,4\}$, edges among them = $\{1,2\},\{2,4\}$ → $\dfrac{2\cdot2}{6}=\dfrac{2}{3}\approx 0.6667$. $C(5)$: neighbours $\{4,6,7\}$, edges $\{6,7\}$ only → $\dfrac{2}{6}=\dfrac{1}{3}\approx 0.3333$.</p>
+    <p><strong>(d)</strong> $C_C(v)=6/\sum d(v,u)$.</p>
+    <table>
+      <tr><th>$v$</th><th>$\sum d$</th><th>$C_C$</th></tr>
+      <tr><td>1</td><td>15</td><td>0.4000</td></tr>
+      <tr><td>2</td><td>11</td><td>0.5455</td></tr>
+      <tr><td>3</td><td>11</td><td>0.5455</td></tr>
+      <tr><td><strong>4</strong></td><td>9</td><td><strong>0.6667</strong></td></tr>
+      <tr><td>5</td><td>10</td><td>0.6000</td></tr>
+      <tr><td>6</td><td>14</td><td>0.4286</td></tr>
+      <tr><td>7</td><td>14</td><td>0.4286</td></tr>
+    </table>
+    <p>Most central: <strong>vertex 4</strong>.</p>
+    <p><strong>(e)</strong></p>
+    <table>
+      <tr><th>pair</th><th>$\Gamma$</th><th>CN</th><th>Adamic–Adar</th></tr>
+      <tr><td>(1,4)</td><td>{2,3} (deg 3,3)</td><td>2</td><td>$2/\ln 3=1.8205$</td></tr>
+      <tr><td>(4,6)</td><td>{5} (deg 3)</td><td>1</td><td>$1/\ln 3=0.9102$</td></tr>
+    </table>
+    <p>(1,4) wins on both metrics — the two endpoints already share a triangle community $\{1,2,3,4\}$.</p>
+  </div></details>
+</section>
+
+<p style="text-align:center;margin-top:36px;color:#888;font-size:13px">End of paper · 116 marks (scaled to 100) · Tip: ~1.5 min per mark</p>
+
+</div>
+</body>
+</html>
